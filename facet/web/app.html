@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facet</title>
+<meta name="description" content="Private search across photos, recordings, videos and documents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%23ff74cf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2.5 28 9.5v13L16 29.5 4 22.5v-13Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/app.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('facet-theme') || 'dark';</script>
+</head>
+<body>
+<aside class="side">
+  <a class="logo" href="/" data-logo>Facet</a>
+  <nav class="nav">
+    <a href="#search" data-view="search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></a>
+    <a href="#library" data-view="library"><svg class="icon"><use href="#i-grid"/></svg><span>Library</span></a>
+    <a href="#map" data-view="map"><svg class="icon"><use href="#i-orbit"/></svg><span>Space map</span></a>
+    <a href="#eval" data-view="eval"><svg class="icon"><use href="#i-chart"/></svg><span>Evaluation</span></a>
+    <a href="#privacy" data-view="privacy"><svg class="icon"><use href="#i-shield"/></svg><span>Privacy</span></a>
+    <a href="#setup" data-view="setup"><svg class="icon"><use href="#i-terminal"/></svg><span>Setup</span></a>
+  </nav>
+  <div class="side-foot">
+    <div class="stat-card" id="stat-card">
+      <div class="stat-head"><span class="live-dot" id="live-dot"></span><span id="stat-title">Library</span></div>
+      <div class="stat-kinds" id="stat-kinds"></div>
+      <div class="stat-bar" id="stat-bar" hidden><i></i></div>
+      <div class="stat-note muted" id="stat-note"></div>
+    </div>
+    <div class="side-row">
+      <span class="local-chip"><svg class="icon s"><use href="#i-lock"/></svg>On this computer</span>
+      <button class="iconbtn" id="theme" title="Light or dark" aria-label="Switch light or dark"><svg class="icon"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <!-- search -->
+  <section class="view" id="v-search">
+    <div class="search-top" id="search-top">
+      <div class="intro" id="intro">
+        <h1>Find it in any form.</h1>
+        <p class="soft">Ask in words, show a photo, or say it out loud. Facet looks through pictures, speech, video frames and pages at once.</p>
+      </div>
+      <form class="qbar" id="qbar" autocomplete="off">
+        <div class="qbar-row">
+          <svg class="icon l qbar-lead"><use href="#i-search"/></svg>
+          <div class="attach" id="attach"></div>
+          <input id="q" name="q" placeholder="Describe what you're looking for…" aria-label="Search">
+          <input type="file" id="img-in" accept="image/*" hidden>
+          <input type="file" id="voice-in" accept="audio/*" hidden>
+          <button type="button" class="iconbtn" id="img-btn" title="Search with a photo" aria-label="Search with a photo"><svg class="icon"><use href="#i-image"/></svg></button>
+          <button type="button" class="iconbtn" id="mic-btn" title="Ask out loud" aria-label="Ask out loud"><svg class="icon"><use href="#i-mic"/></svg></button>
+          <div class="mode" role="tablist" aria-label="Search or ask">
+            <button type="button" class="on" data-mode="search" role="tab">Search</button>
+            <button type="button" data-mode="ask" role="tab"><svg class="icon s"><use href="#i-spark"/></svg>Ask</button>
+          </div>
+          <button class="go" id="go" aria-label="Go"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="rec" id="rec" hidden><span class="rec-dot"></span><span id="rec-time">0:00</span><canvas id="rec-wave" width="320" height="36"></canvas><button type="button" class="btn s ink" id="rec-stop">Done</button></div>
+      </form>
+      <div class="filters" id="filters">
+        <button class="pill on" data-kind="">Everything</button>
+        <button class="pill" data-kind="image"><i class="dot k-image"></i>Photos</button>
+        <button class="pill" data-kind="audio"><i class="dot k-audio"></i>Recordings</button>
+        <button class="pill" data-kind="video"><i class="dot k-video"></i>Videos</button>
+        <button class="pill" data-kind="doc"><i class="dot k-doc"></i>Documents</button>
+      </div>
+      <div class="examples" id="examples"></div>
+    </div>
+    <div class="understood" id="understood" hidden></div>
+    <div class="answer card" id="answer" hidden></div>
+    <div class="results" id="results"></div>
+    <div class="drop-hint" id="drop-hint" hidden><div><svg class="icon l"><use href="#i-image"/></svg><b>Drop a photo to search with it</b><span class="muted">or a recording to ask with your voice</span></div></div>
+  </section>
+
+  <!-- library -->
+  <section class="view" id="v-library" hidden>
+    <header class="vhead">
+      <div><h2>Library</h2><p class="soft" id="lib-sub">Everything Facet has read.</p></div>
+      <div class="vhead-actions"><button class="btn ghost s" id="reindex"><svg class="icon s"><use href="#i-refresh"/></svg>Check for changes</button>
+        <label class="btn primary s" for="up-in"><svg class="icon s"><use href="#i-upload"/></svg>Add files</label><input type="file" id="up-in" multiple hidden></div>
+    </header>
+    <div class="dropzone" id="dropzone"><svg class="icon l"><use href="#i-upload"/></svg><div><b>Drop photos, recordings, videos or PDFs here</b><div class="muted">They are copied into Facet's folder on this computer and read there. Nothing is uploaded anywhere else.</div></div></div>
+    <div class="filters" id="lib-filters">
+      <button class="pill on" data-kind="">All</button>
+      <button class="pill" data-kind="image"><i class="dot k-image"></i>Photos</button>
+      <button class="pill" data-kind="audio"><i class="dot k-audio"></i>Recordings</button>
+      <button class="pill" data-kind="video"><i class="dot k-video"></i>Videos</button>
+      <button class="pill" data-kind="doc"><i class="dot k-doc"></i>Documents</button>
+    </div>
+    <div class="lib-grid" id="lib-grid"></div>
+  </section>
+
+  <!-- map -->
+  <section class="view map-view" id="v-map" hidden>
+    <div class="map-canvas" id="map-canvas"></div>
+    <div class="map-panel card">
+      <h3>The shared space</h3>
+      <p class="soft">Every passage, stretch of speech, frame and photo is a point. Close points mean similar meaning, whatever the kind of file.</p>
+      <div class="legend" id="map-legend"></div>
+      <div class="gap-switch">
+        <button class="pill on" data-gap="raw">As the model sees it</button>
+        <button class="pill" data-gap="joined">Gap closed</button>
+      </div>
+      <p class="muted small" id="gap-note">Words and pictures sit in two separate clouds: the modality gap. Facet compares scores within each cloud before mixing them.</p>
+      <form class="map-q" id="map-q"><input placeholder="Drop a query into the space…" id="map-input"><button class="iconbtn"><svg class="icon"><use href="#i-arrow"/></svg></button></form>
+      <div class="map-hover" id="map-hover"></div>
+    </div>
+  </section>
+
+  <!-- evaluation -->
+  <section class="view" id="v-eval" hidden>
+    <header class="vhead"><div><h2>Evaluation</h2><p class="soft" id="eval-sub">How often the right files come first, measured on queries written before any search was run.</p></div></header>
+    <div id="eval-body"></div>
+  </section>
+
+  <!-- privacy -->
+  <section class="view" id="v-privacy" hidden>
+    <header class="vhead"><div><h2>Privacy</h2><p class="soft">What stays on this computer, and the record of everything that ever left it.</p></div></header>
+    <div class="priv-grid" id="priv-grid"></div>
+    <h3 class="sec-title">Sent to Claude</h3>
+    <div id="sent-log"></div>
+  </section>
+
+  <!-- setup -->
+  <section class="view" id="v-setup" hidden>
+    <header class="vhead"><div><h2>Setup</h2><p class="soft">Facet runs on your own computer. No account, no key needed.</p></div></header>
+    <div class="setup-grid" id="setup-grid"></div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#search" data-view="search"><svg class="icon"><use href="#i-search"/></svg>Search</a>
+  <a href="#library" data-view="library"><svg class="icon"><use href="#i-grid"/></svg>Library</a>
+  <a href="#map" data-view="map"><svg class="icon"><use href="#i-orbit"/></svg>Map</a>
+  <a href="#eval" data-view="eval"><svg class="icon"><use href="#i-chart"/></svg>Results</a>
+  <a href="#privacy" data-view="privacy"><svg class="icon"><use href="#i-shield"/></svg>Privacy</a>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast" hidden></div>
+<audio id="player" preload="none"></audio>
+
+<script src="/static/icons.js"></script>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

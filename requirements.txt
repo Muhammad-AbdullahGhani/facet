@@ -1,0 +1,13 @@
+# Facet runs on the CPU; no PyTorch. Models are ONNX (fastembed, RapidOCR) and CTranslate2 (faster-whisper).
+numpy==2.3.3
+pillow==11.3.0
+fastembed==0.9.1
+onnxruntime==1.23.2
+faster-whisper==1.2.1
+av==18.0.0
+rapidocr_onnxruntime==1.2.3
+PyMuPDF==1.27.2
+fastapi==0.140.13
+uvicorn==0.51.0
+python-multipart==0.0.32
+anthropic==0.85.0

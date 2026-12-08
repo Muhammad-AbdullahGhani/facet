@@ -1,0 +1,359 @@
+{
+ "about": "Written on 2026-12-08 before any search was run, and not changed after seeing results. A file counts as relevant when the topic it was downloaded for (samples/manifest.json) is in the query's topics. Facet never reads the manifest while indexing. Image queries are photos that are NOT in the library. Voice queries are the text queries read aloud by the Windows speech synthesiser.",
+ "text": [
+  {
+   "id": "t01",
+   "q": "rocket launching with a huge plume of exhaust",
+   "topics": [
+    "artemis"
+   ]
+  },
+  {
+   "id": "t02",
+   "q": "the capsule that carries astronauts around the Moon",
+   "topics": [
+    "artemis"
+   ]
+  },
+  {
+   "id": "t03",
+   "q": "the space station seen from outside, with its solar panels",
+   "topics": [
+    "iss"
+   ]
+  },
+  {
+   "id": "t04",
+   "q": "looking down at Earth through the big observation window",
+   "topics": [
+    "iss",
+    "earth"
+   ]
+  },
+  {
+   "id": "t05",
+   "q": "astronaut working outside the station in a spacesuit, tethered",
+   "topics": [
+    "spacewalk"
+   ]
+  },
+  {
+   "id": "t06",
+   "q": "a car-like vehicle for driving on the lunar surface",
+   "topics": [
+    "lunar-rover"
+   ]
+  },
+  {
+   "id": "t07",
+   "q": "wheels and thermal tests for a lunar vehicle",
+   "topics": [
+    "lunar-rover"
+   ]
+  },
+  {
+   "id": "t08",
+   "q": "testing a new pressure suit for walking on the Moon",
+   "topics": [
+    "spacesuit"
+   ]
+  },
+  {
+   "id": "t09",
+   "q": "red dusty rocks photographed by a rover on another planet",
+   "topics": [
+    "mars"
+   ]
+  },
+  {
+   "id": "t10",
+   "q": "rock samples collected in an ancient crater lake bed",
+   "topics": [
+    "mars"
+   ]
+  },
+  {
+   "id": "t11",
+   "q": "volunteers living for a year in a simulated habitat on Earth",
+   "topics": [
+    "mars-habitat"
+   ]
+  },
+  {
+   "id": "t12",
+   "q": "colourful clouds of gas and dust where stars are born",
+   "topics": [
+    "hubble"
+   ]
+  },
+  {
+   "id": "t13",
+   "q": "a galaxy with spiral arms",
+   "topics": [
+    "hubble"
+   ]
+  },
+  {
+   "id": "t14",
+   "q": "how long the space telescope can keep working before parts fail",
+   "topics": [
+    "hubble"
+   ]
+  },
+  {
+   "id": "t15",
+   "q": "a storm with a clear eye seen from orbit",
+   "topics": [
+    "earth"
+   ]
+  },
+  {
+   "id": "t16",
+   "q": "cities glowing on the night side of the planet",
+   "topics": [
+    "earth"
+   ]
+  },
+  {
+   "id": "t17",
+   "q": "the first people to walk on the Moon",
+   "topics": [
+    "apollo"
+   ]
+  },
+  {
+   "id": "t18",
+   "q": "Earth rising over the grey lunar horizon",
+   "topics": [
+    "earthrise"
+   ]
+  },
+  {
+   "id": "t19",
+   "q": "people at consoles with screens watching a mission",
+   "topics": [
+    "mission-control"
+   ]
+  },
+  {
+   "id": "t20",
+   "q": "the mirror and optics of the new wide-field infrared telescope",
+   "topics": [
+    "roman"
+   ]
+  },
+  {
+   "id": "t21",
+   "q": "how artificial intelligence and machine learning are used in the space agency",
+   "topics": [
+    "ai"
+   ]
+  },
+  {
+   "id": "t22",
+   "q": "building a permanent base on the Moon",
+   "topics": [
+    "moon-base"
+   ]
+  },
+  {
+   "id": "t23",
+   "q": "the hardware and maintenance of the station's mechanisms",
+   "topics": [
+    "iss"
+   ]
+  },
+  {
+   "id": "t24",
+   "q": "the four astronauts who will fly around the Moon",
+   "topics": [
+    "artemis"
+   ]
+  }
+ ],
+ "text_kind": [
+  {
+   "id": "k01",
+   "q": "rocket launch",
+   "kinds": [
+    "image",
+    "video"
+   ],
+   "topics": [
+    "artemis"
+   ]
+  },
+  {
+   "id": "k02",
+   "q": "spacewalk",
+   "kinds": [
+    "image",
+    "video"
+   ],
+   "topics": [
+    "spacewalk"
+   ]
+  },
+  {
+   "id": "k03",
+   "q": "nebula",
+   "kinds": [
+    "image"
+   ],
+   "topics": [
+    "hubble"
+   ]
+  },
+  {
+   "id": "k04",
+   "q": "hurricane",
+   "kinds": [
+    "image",
+    "video"
+   ],
+   "topics": [
+    "earth"
+   ]
+  },
+  {
+   "id": "k05",
+   "q": "spacesuit",
+   "kinds": [
+    "image"
+   ],
+   "topics": [
+    "spacesuit"
+   ]
+  },
+  {
+   "id": "k06",
+   "q": "habitat",
+   "kinds": [
+    "image"
+   ],
+   "topics": [
+    "mars-habitat"
+   ]
+  },
+  {
+   "id": "k07",
+   "q": "the crew talking about their mission around the Moon",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "artemis"
+   ]
+  },
+  {
+   "id": "k08",
+   "q": "assembling the space station piece by piece",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "iss"
+   ]
+  },
+  {
+   "id": "k09",
+   "q": "companies and other countries building rovers for the Moon",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "lunar-rover"
+   ]
+  },
+  {
+   "id": "k10",
+   "q": "suits for walking on the Moon",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "spacesuit"
+   ]
+  },
+  {
+   "id": "k11",
+   "q": "why going to Mars is so difficult",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "mars"
+   ]
+  },
+  {
+   "id": "k12",
+   "q": "a crew member's log from inside the simulated Mars habitat",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "mars-habitat"
+   ]
+  },
+  {
+   "id": "k13",
+   "q": "flight controllers handling a storm",
+   "kinds": [
+    "audio"
+   ],
+   "topics": [
+    "mission-control"
+   ]
+  },
+  {
+   "id": "k14",
+   "q": "thermal vacuum testing of a spacesuit",
+   "kinds": [
+    "doc"
+   ],
+   "topics": [
+    "spacesuit"
+   ]
+  },
+  {
+   "id": "k15",
+   "q": "geology of the crater floor",
+   "kinds": [
+    "doc"
+   ],
+   "topics": [
+    "mars"
+   ]
+  },
+  {
+   "id": "k16",
+   "q": "telescope optical assembly status and test",
+   "kinds": [
+    "doc"
+   ],
+   "topics": [
+    "roman"
+   ]
+  },
+  {
+   "id": "k17",
+   "q": "reliability of an orbiting observatory",
+   "kinds": [
+    "doc"
+   ],
+   "topics": [
+    "hubble"
+   ]
+  },
+  {
+   "id": "k18",
+   "q": "rover wheel temperature",
+   "kinds": [
+    "doc"
+   ],
+   "topics": [
+    "lunar-rover"
+   ]
+  }
+ ]
+}

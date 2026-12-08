@@ -1,0 +1,21 @@
+services:
+  facet:
+    build: .
+    ports:
+      # this computer only: the app has no sign-in, so do not publish it wider
+      - "127.0.0.1:8097:8097"
+    env_file:
+      # optional: settings and a Claude key. Without it everything runs locally and nothing is sent anywhere.
+      - path: .env
+        required: false
+    environment:
+      FACET_HOME: /data
+    volumes:
+      # the index, the downloaded models and files added in the app
+      - facet-data:/data
+      # to search your own files, mount a folder and list it in FACET_LIBRARY, for example:
+      #   - ./my-files:/library/mine:ro
+      # and in .env:  FACET_LIBRARY=/app/samples/library:/library/mine
+
+volumes:
+  facet-data:

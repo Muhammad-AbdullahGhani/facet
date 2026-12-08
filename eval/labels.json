@@ -1,0 +1,74 @@
+{
+ "about": "Corrections made by looking at every sample photo on a contact sheet (tools/contact_sheet.py), before any search was evaluated. topic replaces the topic the file was downloaded for; also adds topics.",
+ "files": {
+  "a-crew-selfie-with-rise-in-orion-art002e009013.jpg": {
+   "topic": "artemis",
+   "title": "A Crew Selfie with Rise in Orion"
+  },
+  "the-official-artemis-ii-mission-crew-patch-jsc2025e034457.jpg": {
+   "topic": "artemis",
+   "title": "The official Artemis II mission crew patch"
+  },
+  "astronaut-james-irwin-works-at-lunar-roving-vehicl-as15-86-11602.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "Astronaut James Irwin works at Lunar Roving Vehicle during Apollo 15 EVA"
+  },
+  "saturn-apollo-program-0102627.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "Saturn Apollo Program"
+  },
+  "IMG_4128.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "Close-up of lunar roving vehicle at Apollo 17 Taurus-Littrow landing site"
+  },
+  "IMG_4135.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "Members of Apollo 15 crew shown with Lunar Roving Vehicle One-G trainer"
+  },
+  "IMG_4156.jpg": {
+   "also": [
+    "spacesuit"
+   ],
+   "title": "A spacesuit is pictured staged inside the Quest airlock"
+  },
+  "IMG_4254.jpg": {
+   "also": [
+    "earthrise"
+   ],
+   "title": "NASA Google+ Hangout: 'Earthrise' A New Visualization - 45th Anniversary of Apollo 8 Viewing Earth from Space"
+  },
+  "IMG_4275.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "Astronaut James Irwin works at Lunar Roving Vehicle during Apollo 15 EVA"
+  },
+  "IMG_4324.jpg": {
+   "topic": "artemis",
+   "also": [
+    "earthrise"
+   ],
+   "title": "A Breathtaking Earthset from Orion"
+  },
+  "IMG_4485.jpg": {
+   "also": [
+    "spacesuit"
+   ],
+   "title": "A spacesuit is pictured staged inside the Quest airlock"
+  },
+  "IMG_4520.jpg": {
+   "also": [
+    "apollo"
+   ],
+   "title": "View of Apollo 15 Lunar Roving Vehicle and Lunar Module during simulations"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# keys, local data and the dev environment never go into the image
+.env
+.venv
+data
+site
+tools
+.git
+**/__pycache__
