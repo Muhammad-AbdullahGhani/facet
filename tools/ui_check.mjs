@@ -144,6 +144,18 @@ for (const [name, o] of [['d', { viewport: { width: 1440, height: 900 } }], ['p'
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });
   await p.waitForTimeout(4000);
   ok(`${name} landing shows results`, /Facet/.test(await p.textContent('#res-chart')));
+  // "Try it": every example shows its question and four results, and a recording clip plays
+  const tabs = await p.$$('.try-tab');
+  let shown = 0;
+  for (const t of tabs) { await t.click(); await p.waitForTimeout(250); shown += (await p.$$('#try-stage .fc')).length === 4 ? 1 : 0; }
+  ok(`${name} try-it shows every example`, tabs.length === 4 && shown === 4, `${shown}/${tabs.length}`);
+  await tabs[1].click();
+  await p.click('#try-stage .clip');
+  await p.waitForTimeout(1200);
+  ok(`${name} try-it plays the recording clip`, (await p.innerHTML('#try-stage .clip')).includes('pause'));
+  await p.click('#try-stage .clip');
+  await tabs[0].click();
+  await shot('16try');
   await shot('15landing', { fullPage: true });
   ok(`${name} no sideways scroll on the landing page`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && innerWidth <= (visualViewport?.width || innerWidth) + 1));
   ok(`${name} no page errors`, !errs.length, errs.slice(0, 3).join(' | '));

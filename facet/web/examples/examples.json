@@ -1,0 +1,181 @@
+[
+ {
+  "id": "storm",
+  "label": "Describe a photo",
+  "note": "Result 3 is a nebula, not a storm: swirling clouds of gas look a lot like swirling clouds of water. Facet searches by what pictures look like, so it can be fooled the way a person can.",
+  "query": {
+   "how": "typed",
+   "text": "swirling storm clouds"
+  },
+  "results": [
+   {
+    "kind": "image",
+    "name": "IMG_4303.jpg",
+    "rank": 1,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "storm-0.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4177.jpg",
+    "rank": 2,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "storm-1.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4184.jpg",
+    "rank": 3,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "storm-2.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4268.jpg",
+    "rank": 4,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "storm-3.jpg"
+   }
+  ]
+ },
+ {
+  "id": "mars",
+  "label": "Ask out loud",
+  "note": "",
+  "query": {
+   "how": "spoken",
+   "text": "Why is getting to Mars so hard?",
+   "audio": "mars-question.wav"
+  },
+  "results": [
+   {
+    "kind": "audio",
+    "name": "Recording 03.m4a",
+    "rank": 1,
+    "what": "Said at 2:13 in a 3:20 recording.",
+    "text": "into space than the space station. So as one step, so 3,000 miles. Oh my gosh. So **Mars** is a long ways off. Yes. It is, again, think of the Earth and remove it so far that it's a dot. Think of a million times further into space in the space station. Think of th…",
+    "audio": "mars-0.m4a",
+    "start": 133.8
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4359.jpg",
+    "rank": 2,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "mars-1.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4527.jpg",
+    "rank": 3,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "mars-2.jpg"
+   },
+   {
+    "kind": "video",
+    "name": "VID_2312.mp4",
+    "rank": 4,
+    "what": "A moment in a 0:40 video, at 0:20.",
+    "text": "",
+    "picture": "mars-3.jpg"
+   }
+  ],
+  "answer": [
+   "“Mars at its furthest is on the order of 250 million miles away from the Earth, or 1,000 times further into space than the moon, or a million times further into space than the space station.” [S1]",
+   "“I mean, it is bright among stars and it is kind of reddish but 99.9% of the population if you took them outdoors and said point at Mars they would be, yeah I got no clue.” [S2]"
+  ]
+ },
+ {
+  "id": "nebula",
+  "label": "Show a photo",
+  "note": "",
+  "query": {
+   "how": "photo",
+   "text": "",
+   "picture": "nebula-query.jpg"
+  },
+  "results": [
+   {
+    "kind": "image",
+    "name": "IMG_4282.jpg",
+    "rank": 1,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "nebula-0.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4149.jpg",
+    "rank": 2,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "nebula-1.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4184.jpg",
+    "rank": 3,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "nebula-2.jpg"
+   },
+   {
+    "kind": "doc",
+    "name": "how-long-can-the-hubble-space-telescope-operate-reliably.pdf",
+    "rank": 5,
+    "what": "Page 1 of an 8-page PDF.",
+    "text": "To be presented by Michael A. Xapsos at the Institute of Electrical and Electronics Engineers (IEEE) Nuclear and Space Radiation Effects Conference (NSREC), Paris, France, July 14-18, 2014. How Long Can the Hubble Space Telescope Operate Reliably? M.A. Xapsos1…",
+    "picture": "nebula-3.jpg"
+   }
+  ]
+ },
+ {
+  "id": "suit",
+  "label": "Search a topic",
+  "note": "",
+  "query": {
+   "how": "typed",
+   "text": "testing spacesuits"
+  },
+  "results": [
+   {
+    "kind": "image",
+    "name": "IMG_4457.jpg",
+    "rank": 1,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "suit-0.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4219.jpg",
+    "rank": 2,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "suit-1.jpg"
+   },
+   {
+    "kind": "image",
+    "name": "IMG_4471.jpg",
+    "rank": 3,
+    "what": "A photo with no caption. Found by what it shows.",
+    "text": "",
+    "picture": "suit-2.jpg"
+   },
+   {
+    "kind": "doc",
+    "name": "xemu-thermal-vacuum-testing-overview.pdf",
+    "rank": 4,
+    "what": "Page 2 of an 8-page PDF.",
+    "text": "…re changes. Sub-ambient suit pressures were also a high fidelity test environment for **testing** Figure 2. SxEMU Test Article. Figure 1.",
+    "picture": "suit-3.jpg"
+   }
+  ]
+ }
+]

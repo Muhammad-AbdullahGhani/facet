@@ -68,6 +68,54 @@ new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting && !autoplayed) { autoplayed = true; setTimeout(() => $('[data-g="1"]').click(), 1400); }
 }), { threshold: 0.6 }).observe($('#gap-svg'));
 
+/* try it: real searches saved from the app (tools/make_examples.py) */
+const EX = STATIC ? 'examples/' : '/static/examples/';
+const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const boldMarks = (s) => escHtml(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const KINDS = { image: 'Photo', audio: 'Recording', video: 'Video', doc: 'PDF', note: 'Note' };
+const sound = new Audio();
+let soundBtn = null;
+function playSound(src, btn) {
+  if (soundBtn === btn && !sound.paused) { sound.pause(); return; }
+  sound.src = src;
+  sound.play().catch(() => {});
+  soundBtn = btn;
+}
+const syncSound = () => $$('[data-snd]').forEach((b) => { b.querySelector('.pb').innerHTML = window.icon(b === soundBtn && !sound.paused ? 'pause' : 'play', 's'); });
+['play', 'pause', 'ended'].forEach((e) => sound.addEventListener(e, syncSound));
+
+async function tryIt() {
+  let examples;
+  try { examples = await (await fetch(EX + 'examples.json')).json(); } catch { $('#try-stage').innerHTML = '<p class="soft">The examples could not be loaded.</p>'; return; }
+  const icons = { typed: 'search', spoken: 'mic', photo: 'image' };
+  $('#try-tabs').innerHTML = examples.map((e, i) => `<button class="try-tab ${i ? '' : 'on'}" data-i="${i}" role="tab">
+    <i>${window.icon(icons[e.query.how], 's')}</i><div><b>${escHtml(e.label)}</b>${e.query.picture ? `<img src="${EX}${e.query.picture}" alt="">` : `<span>“${escHtml(e.query.text)}”</span>`}</div></button>`).join('');
+  const show = (i) => {
+    sound.pause();
+    const e = examples[i];
+    $$('.try-tab').forEach((t) => t.classList.toggle('on', Number(t.dataset.i) === i));
+    const q = e.query;
+    let ask = '';
+    if (q.how === 'typed') ask = `<div class="ask-label">You typed</div><div class="ask-text">“${escHtml(q.text)}”</div>`;
+    if (q.how === 'spoken') ask = `<div class="ask-label">You said out loud</div><button class="say" data-snd="${EX}${q.audio}"><span class="pb">${window.icon('play', 's')}</span>Hear the question</button><div class="ask-text">“${escHtml(q.text)}”</div>`;
+    if (q.how === 'photo') ask = `<div class="ask-label">You showed this photo, with no words</div><img class="ask-photo" src="${EX}${q.picture}" alt="The photo used as the question">`;
+    const answer = e.answer?.length ? `<div><div class="found-head" style="margin-bottom:8px">The answer, quoted from your files</div><div class="quotes">${e.answer.map((a) => `<p>${escHtml(a.replace(/\s*\[S\d+\]/g, ''))}</p>`).join('')}</div></div>` : '';
+    const cards = e.results.map((r, k) => {
+      let pic;
+      if (r.audio) pic = `<div class="fc-pic audio"><button class="clip" data-snd="${EX}${r.audio}"><span class="pb">${window.icon('play', 's')}</span>Play from ${mmss(r.start)}</button><span class="rk">#${r.rank}</span></div>`;
+      else pic = `<div class="fc-pic ${r.kind === 'doc' ? 'page' : ''}"><img loading="lazy" src="${EX}${r.picture}" alt=""><span class="rk">#${r.rank}</span></div>`;
+      return `<div class="fc" style="animation-delay:${k * 70}ms">${pic}<div class="fc-body"><span class="tag k-${r.kind}">${KINDS[r.kind]}</span>
+        <div class="fc-what">${escHtml(r.what)}</div>${r.text ? `<div class="fc-text">“${boldMarks(r.text)}”</div>` : ''}<div class="fc-name">${escHtml(r.name)}</div></div></div>`;
+    }).join('');
+    $('#try-stage').innerHTML = `<div class="ask-row">${ask}</div>${answer}<div><div class="found-head" style="margin-bottom:10px">Facet found</div><div class="found">${cards}</div></div>${e.note ? `<div class="try-note">${escHtml(e.note)}</div>` : ''}`;
+    $$('#try-stage [data-snd]').forEach((b) => (b.onclick = () => { playSound(b.dataset.snd, b); }));
+  };
+  $$('.try-tab').forEach((t) => (t.onclick = () => show(Number(t.dataset.i))));
+  show(0);
+}
+tryIt();
+
 /* the demo video plays only while it is on screen */
 const video = $('#demo-video');
 if (video) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }), { threshold: 0.4 }).observe(video);

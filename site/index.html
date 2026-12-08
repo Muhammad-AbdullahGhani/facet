@@ -17,7 +17,7 @@
 <header class="topnav">
   <a class="logo" href="#top" data-logo>Facet</a>
   <nav class="topnav-links">
-    <a href="#how">How it works</a><a href="#space">The shared space</a><a href="#results">Results</a><a href="#privacy">Privacy</a><a href="#start">Get started</a>
+    <a href="#try">Try it</a><a href="#simple">How it works</a><a href="#results">Results</a><a href="#privacy">Privacy</a><a href="#start">Get started</a>
   </nav>
   <div class="topnav-end">
     <a class="iconbtn" href="https://github.com/Muhammad-AbdullahGhani/facet" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
@@ -29,12 +29,12 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy reveal">
-      <span class="chip-line"><span class="chip-dot"></span>Private multimodal search and answers</span>
-      <h1>Find it in <span class="grad-text">any form</span>.</h1>
-      <p class="lede">Ask in words, show a photo, or say it out loud. Facet finds the photo, the page, or the exact moment in a recording, across everything you keep. On your own computer.</p>
+      <span class="chip-line"><span class="chip-dot"></span>A search engine for your own files</span>
+      <h1>Search what's <span class="grad-text">inside</span> your files.</h1>
+      <p class="lede">Photos, voice recordings, videos and PDFs. Type what you remember, show a similar photo, or just ask out loud. Facet finds the right photo, the right page, or the exact second in a recording, even when nothing has a useful name, tag or caption.</p>
       <div class="hero-cta">
-        <a class="btn primary" href="#start" data-app>Run the demo library <svg class="icon s"><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost" href="#how">How it works</a>
+        <a class="btn primary" href="#try">See it find things <svg class="icon s"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#start" data-app>Run it yourself</a>
       </div>
       <div class="hero-kinds">
         <span class="k-image"><svg class="icon s"><use href="#i-image"/></svg>Photos</span>
@@ -51,39 +51,63 @@
     </div>
   </section>
 
-  <section class="band reveal">
-    <div class="band-in">
-      <div><b data-count="library">91</b><span>files in the demo library</span></div>
-      <div><b data-count="pieces">470</b><span>searchable pieces inside them</span></div>
-      <div><b>0</b><span>bytes sent anywhere to search</span></div>
-      <div><b data-count="hit1">–</b><span>right file first, on 114 test queries</span></div>
+  <section class="section" id="problem">
+    <div class="sec-head reveal"><span class="eyebrow">The problem</span><h2>You know it's on your computer.<br>Search can't find it.</h2>
+      <p class="soft">Your phone names photos <b>IMG_4177.jpg</b>. Recordings are called <b>Recording 05</b>. Normal search only looks at those names and at typed text, so it cannot see what is in a photo or hear what is said in a recording.</p></div>
+    <div class="vs reveal">
+      <div class="vs-card">
+        <div class="vs-title"><span class="vs-dot bad"></span>Normal file search</div>
+        <div class="vs-q"><svg class="icon s"><use href="#i-search"/></svg>storm</div>
+        <div class="vs-empty">No results</div>
+        <div class="vs-files"><span>IMG_4177.jpg</span><span>IMG_4268.jpg</span><span>Recording 05.m4a</span><span>VID_2313.mp4</span><span>…</span></div>
+        <p class="muted small">The storm photos are right there. Their names just don't say "storm".</p>
+      </div>
+      <div class="vs-card good">
+        <div class="vs-title"><span class="vs-dot ok"></span>Facet</div>
+        <div class="vs-q"><svg class="icon s"><use href="#i-search"/></svg>storm</div>
+        <div class="vs-hits"><figure><img src="examples/storm-1.jpg" alt="Hurricane seen from orbit, with the station's robotic arm"><figcaption>#1 IMG_4177.jpg</figcaption></figure>
+          <figure><img src="examples/storm-3.jpg" alt="Storm clouds over the ocean seen from orbit"><figcaption>#2 IMG_4268.jpg</figcaption></figure></div>
+        <p class="muted small">The first two results, found by what the photos show. Nobody had to name or tag them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="try">
+    <div class="sec-head reveal"><span class="eyebrow">Try it</span><h2>Pick a question. See what comes back.</h2>
+      <p class="soft">Four real searches over the demo library of 91 NASA files, saved from the app exactly as it answered. Each one asks in a different way.</p></div>
+    <div class="try reveal">
+      <div class="try-tabs" id="try-tabs" role="tablist"></div>
+      <div class="try-stage card" id="try-stage"><p class="soft">Loading the examples…</p></div>
+    </div>
+    <p class="fine reveal">Examples were picked to show each way of asking; the results are not edited, mistakes included. How often the first result is right is measured below.</p>
+  </section>
+
+  <section class="section" id="simple">
+    <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2>Three steps. Nothing to tag, nothing uploaded.</h2></div>
+    <div class="simple">
+      <div class="sm reveal"><b>1</b><h3>Point it at your folders</h3><p class="soft">Photos, voice notes, meeting recordings, videos, PDFs. Or drop files onto the app.</p></div>
+      <div class="sm reveal"><b>2</b><h3>It looks and listens</h3><p class="soft">Facet looks at every photo and every scene of a video, writes down everything said in recordings, and reads every page and any words in pictures.</p></div>
+      <div class="sm reveal"><b>3</b><h3>Ask any way you like</h3><p class="soft">Type, show a photo or speak. You get the photo, the page, or the second in the recording, and an answer quoted from your files with its source.</p></div>
+    </div>
+    <div class="band reveal" style="margin-top:22px">
+      <div class="band-in">
+        <div><b data-count="library">91</b><span>files in the demo library</span></div>
+        <div><b data-count="pieces">470</b><span>moments, pages and pictures it found in them</span></div>
+        <div><b>0</b><span>bytes sent anywhere to search</span></div>
+        <div><b data-count="hit1">–</b><span>first result right, over 114 test questions</span></div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="demo">
-    <div class="sec-head reveal"><span class="eyebrow">See it work</span><h2>Forty seconds with the demo library.</h2>
-      <p class="soft">Recorded from the app on an ordinary laptop CPU: a typed search, a photo as the question, a spoken question answered with quotes, and the map of the shared space.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow">See it work</span><h2>Forty seconds with the real app.</h2>
+      <p class="soft">A typed search, a photo used as the question, a spoken question answered with quotes, and a map of how everything in the library relates.</p></div>
     <div class="demo-frame reveal"><video id="demo-video" src="shots/demo.mp4" poster="shots/demo-poster.jpg" muted loop playsinline controls preload="none" width="1280" height="800"></video></div>
   </section>
 
-  <section class="section" id="ways">
-    <div class="sec-head reveal"><span class="eyebrow">Any form in, any form out</span><h2>Your files don't share a format.<br>Your search shouldn't care.</h2>
-      <p class="soft">A photo has no words. A meeting recording has no title worth reading. A report hides its point on page five. Facet reads all of them into one space, so one question reaches all of them.</p></div>
-    <div class="ways">
-      <article class="way reveal"><div class="way-art"><img src="shots/way-words.png" alt="" loading="lazy"></div>
-        <div class="way-q"><span class="qpill"><svg class="icon s"><use href="#i-search"/></svg>“a storm with a clear eye, seen from orbit”</span></div>
-        <h3>Words find pictures</h3><p class="soft">Photos and video frames are found by what they show. No captions, no tags, no file names needed.</p></article>
-      <article class="way reveal"><div class="way-art"><img src="shots/way-photo.png" alt="" loading="lazy"></div>
-        <div class="way-q"><span class="qpill"><svg class="icon s"><use href="#i-image"/></svg>a photo of a nebula</span></div>
-        <h3>A photo finds the report</h3><p class="soft">Show it a picture and get the report and the recording about the same subject, not only look-alike photos. The hardest direction: right first about half the time.</p></article>
-      <article class="way reveal"><div class="way-art"><img src="shots/way-voice.png" alt="" loading="lazy"></div>
-        <div class="way-q"><span class="qpill"><svg class="icon s"><use href="#i-mic"/></svg>“why is getting to Mars so hard?”</span></div>
-        <h3>Your voice finds the moment</h3><p class="soft">Ask out loud. Facet jumps to the half minute of the recording where it is said, and plays it from there.</p></article>
-    </div>
-  </section>
-
   <section class="section" id="how">
-    <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2>Read everything. Put it in one space.<br>Search it fairly. Answer with sources.</h2></div>
+    <div class="sec-head reveal"><span class="eyebrow">Under the hood</span><h2>Read everything. Put it in one space.<br>Search it fairly. Answer with sources.</h2>
+      <p class="soft">For the technical reader: what runs at each step, all on an ordinary laptop CPU.</p></div>
     <div class="steps4">
       <div class="st reveal"><span class="st-n">01</span><h3>Read</h3><p>Speech becomes text with timestamps (Whisper). Text in photos and scans is read (OCR). Videos give a frame whenever the picture changes. PDFs give passages per page, and picture-heavy pages are kept as pictures.</p>
         <div class="st-tags"><span>faster-whisper</span><span>RapidOCR</span><span>PyAV</span><span>PyMuPDF</span></div></div>
@@ -163,7 +187,7 @@
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-brand"><a class="logo" href="#top" data-logo>Facet</a><p class="muted">Private multimodal search and answers. Built as a portfolio project; the code is open.</p></div>
-    <div><h4>Product</h4><a href="#ways">What it does</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#start">Run the app</a></div>
+    <div><h4>Product</h4><a href="#try">Try it</a><a href="#simple">How it works</a><a href="#results">Results</a><a href="#start">Run the app</a></div>
     <div><h4>Under the hood</h4><a href="#space">The modality gap</a><a href="#privacy">Privacy</a><a href="#start">Run it</a><a href="https://github.com/Muhammad-AbdullahGhani/facet" target="_blank" rel="noopener">Source code</a></div>
     <div><h4>Credits</h4><p class="muted small">Demo files: NASA, public domain. NASA does not endorse this project. Models: Nomic Embed v1.5, Whisper (OpenAI, via faster-whisper), RapidOCR. 3D: three.js.</p></div>
   </div>

@@ -26,10 +26,10 @@ def build():
     (SITE / 'shots').mkdir(parents=True)
     page = (WEB / 'index.html').read_text(encoding='utf-8')
     page = swap(page, '/static/shots/', 'shots/')
+    page = swap(page, '/static/examples/', 'examples/')
     page = swap(page, '/static/', '')
     # the app is not hosted: its links lead to the instructions for running it
     page = re.sub(r'href="/app" data-app>Open the app', 'href="#start" data-app>Run it yourself', page)
-    page = swap(page, 'href="/app" data-app>Try the demo library', 'href="#start" data-app>Run the demo library', 1)
     page = swap(page, '<a href="/app" data-app>The app</a>', '<a href="#start">Run the app</a>', 1)
     if 'href="/app"' in page:
         raise SystemExit('a link to /app is left in the static page')
@@ -39,6 +39,7 @@ def build():
         shutil.copyfile(WEB / name, SITE / name)
     for shot in (WEB / 'shots').iterdir():  # screenshots and the demo video
         shutil.copyfile(shot, SITE / 'shots' / shot.name)
+    shutil.copytree(WEB / 'examples', SITE / 'examples')  # the saved searches behind "Try it"
 
     res = json.loads((ROOT / 'eval' / 'results.json').read_text(encoding='utf-8'))
     keep = {k: res[k] for k in ('when', 'library', 'methods', 'groups', 'table', 'n_queries', 'voice_word_accuracy', 'caveat')}
